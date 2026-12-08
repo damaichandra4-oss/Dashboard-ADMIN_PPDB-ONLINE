@@ -1,0 +1,18 @@
+{
+  "name": "dashboard-admin-ppdb-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem Informasi PPDB Online - Dashboard Admin Panel Terintegrasi",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/start-dev.js",
+    "start": "node scripts/start-prod.js",
+    "build": "npm run build --prefix frontend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend"
+  },
+  "keywords": ["ppdb", "dashboard", "admin", "react", "express", "mysql"],
+  "author": "SMAN 1 PPDB Tim",
+  "license": "ISC"
+}

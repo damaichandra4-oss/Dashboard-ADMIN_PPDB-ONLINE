@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <rect width="600" height="420" fill="#F1F5F9"/>
+  <rect x="24" y="24" width="552" height="372" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  <text x="300" y="68" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#0F172A" text-anchor="middle">RAPOR SEMESTER 1 - 5</text>
+  <rect x="48" y="96" width="504" height="34" fill="#005EA1"/>
+  <text x="70" y="118" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Mata Pelajaran</text>
+  <text x="480" y="118" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Nilai</text>
+  <rect x="48" y="138" width="504" height="30" fill="#F8FAFC"/>
+  <text x="70" y="158" font-family="Arial, sans-serif" font-size="13" fill="#334155">Bahasa Indonesia</text>
+  <text x="485" y="158" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A">89</text>
+  <rect x="48" y="176" width="504" height="30" fill="#FFFFFF"/>
+  <text x="70" y="196" font-family="Arial, sans-serif" font-size="13" fill="#334155">Matematika</text>
+  <text x="485" y="196" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A">90</text>
+  <rect x="48" y="214" width="504" height="30" fill="#F8FAFC"/>
+  <text x="70" y="234" font-family="Arial, sans-serif" font-size="13" fill="#334155">Ilmu Pengetahuan Alam</text>
+  <text x="485" y="234" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A">88</text>
+</svg>

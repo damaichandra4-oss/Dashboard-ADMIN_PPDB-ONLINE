@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <rect width="600" height="420" fill="#F1F5F9"/>
+  <rect x="28" y="24" width="544" height="372" rx="12" fill="#FFFFFF" stroke="#BF5503" stroke-width="3"/>
+  <text x="300" y="72" font-family="Georgia, serif" font-size="21" font-weight="bold" fill="#1E293B" text-anchor="middle">SURAT KETERANGAN LULUS / IJAZAH</text>
+  <line x1="90" y1="90" x2="510" y2="90" stroke="#BF5503" stroke-width="2"/>
+  <rect x="70" y="130" width="460" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="70" y="164" width="400" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="70" y="198" width="430" height="18" rx="4" fill="#E2E8F0"/>
+  <text x="300" y="340" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#006D40" text-anchor="middle">DINYATAKAN LULUS TAHUN AJARAN 2024/2025</text>
+</svg>

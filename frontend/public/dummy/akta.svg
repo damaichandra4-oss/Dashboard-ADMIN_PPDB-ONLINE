@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <rect width="600" height="420" fill="#F1F5F9"/>
+  <rect x="30" y="24" width="540" height="372" rx="12" fill="#FFFDF7" stroke="#006D40" stroke-width="3"/>
+  <text x="300" y="74" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#006D40" text-anchor="middle">KUTIPAN AKTA KELAHIRAN</text>
+  <line x1="120" y1="92" x2="480" y2="92" stroke="#006D40" stroke-width="2"/>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="14" fill="#334155">Nomor Registrasi : 19283/DISDUK/2009</text>
+  <rect x="70" y="165" width="460" height="16" rx="4" fill="#E2E8F0"/>
+  <rect x="70" y="195" width="390" height="16" rx="4" fill="#E2E8F0"/>
+  <rect x="70" y="225" width="420" height="16" rx="4" fill="#E2E8F0"/>
+  <circle cx="465" cy="310" r="34" fill="none" stroke="#006D40" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="465" y="314" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#006D40" text-anchor="middle">SAH</text>
+</svg>

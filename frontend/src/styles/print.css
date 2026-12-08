@@ -1,0 +1,30 @@
+@page {
+  size: A5 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #kuitansi-print-area,
+  #kuitansi-print-area * {
+    visibility: visible !important;
+  }
+
+  #kuitansi-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

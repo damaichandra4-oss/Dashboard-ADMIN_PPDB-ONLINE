@@ -1,0 +1,90 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { existsSync } from 'fs';
+import { initDatabase } from './config/database.js';
+import authRoutes from './routes/authRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
+import pendaftarRoutes from './routes/pendaftarRoutes.js';
+import jalurRoutes from './routes/jalurRoutes.js';
+import keuanganRoutes from './routes/keuanganRoutes.js';
+import pengumumanRoutes from './routes/pengumumanRoutes.js';
+import pengaturanRoutes from './routes/pengaturanRoutes.js';
+import userRoutes from './routes/userRoutes.js';
+import uploadRoutes from './routes/uploadRoutes.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// ─── CORS ───────────────────────────────────────────────────────────────────
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// ─── Health Check ────────────────────────────────────────────────────────────
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    service: 'PPDB Online Admin API'
+  });
+});
+
+// ─── Static: file upload hasil ───────────────────────────────────────────────
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
+
+// ─── API Routes ───────────────────────────────────────────────────────────────
+app.use('/api/auth', authRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/pendaftar', pendaftarRoutes);
+app.use('/api/jalur', jalurRoutes);
+app.use('/api/keuangan', keuanganRoutes);
+app.use('/api/pengumuman', pengumumanRoutes);
+app.use('/api/pengaturan', pengaturanRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/upload', uploadRoutes);
+
+// ─── Error Handler ───────────────────────────────────────────────────────────
+app.use(errorHandler);
+
+// ─── Serve React Frontend (Single-Port Mode) ─────────────────────────────────
+// Cari folder dist (relatif dari backend/src/ → ../../frontend/dist)
+const distPath = path.resolve(__dirname, '../../frontend/dist');
+
+if (existsSync(distPath)) {
+  // Serve semua aset statis (JS, CSS, gambar, dll)
+  app.use(express.static(distPath));
+
+  // Catch-all: kirim index.html untuk semua path non-API (mendukung SPA routing)
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+
+  console.log(`📦 Frontend React siap di: ${distPath}`);
+} else {
+  console.warn(`⚠️  Frontend dist tidak ditemukan di: ${distPath}`);
+  console.warn(`   Jalankan: cd frontend && npm run build`);
+}
+
+// ─── Start Server ─────────────────────────────────────────────────────────────
+app.listen(PORT, '0.0.0.0', async () => {
+  console.log(`\n=======================================================`);
+  console.log(`🚀 PPDB Online berjalan di port ${PORT}`);
+  console.log(`🌐 Buka browser: http://localhost:${PORT}`);
+  console.log(`📡 API endpoint: http://localhost:${PORT}/api`);
+  console.log(`=======================================================\n`);
+  await initDatabase();
+});
