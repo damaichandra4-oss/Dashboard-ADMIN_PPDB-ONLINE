@@ -8,11 +8,23 @@
     "dev": "node scripts/start-dev.js",
     "start": "node scripts/start-prod.js",
     "build": "npm run build --prefix frontend",
+    "vercel-build": "npm run install:frontend && npm run build",
     "dev:frontend": "npm run dev --prefix frontend",
     "dev:backend": "npm run dev --prefix backend",
+    "install:frontend": "npm install --prefix frontend",
     "install:all": "npm install --prefix backend && npm install --prefix frontend"
   },
-  "keywords": ["ppdb", "dashboard", "admin", "react", "express", "mysql"],
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0"
+  },
+  "keywords": ["ppdb", "dashboard", "admin", "react", "express", "mysql", "tidb"],
   "author": "SMAN 1 PPDB Tim",
   "license": "ISC"
 }
